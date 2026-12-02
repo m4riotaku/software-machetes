@@ -4,11 +4,11 @@ data/
 .idea/
 *.iml
 
-# Archivos auxiliares conservados solo en este equipo
-/README.md
-/Dockerfile
-/compose.yml
-/.dockerignore
-/.env.example
-/frontend/
+# Documentación y configuración conservadas solo en local
+README.md
+Dockerfile
+compose.yml
+.dockerignore
+.env.example
+/backend/scripts/
 /scripts/
