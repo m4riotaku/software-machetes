@@ -1,0 +1,36 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: imssdarm
+      MYSQL_USER: imssdarm
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Define MYSQL_ROOT_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD-SHELL", "mysql --protocol=tcp -h127.0.0.1 -u\"$${MYSQL_USER}\" -p\"$${MYSQL_PASSWORD}\" -Nse 'SELECT 1' \"$${MYSQL_DATABASE}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    volumes:
+      - mysql-data:/var/lib/mysql
+  api:
+    build: .
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    environment:
+      DB_URL: 'jdbc:mysql://mysql:3306/imssdarm?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true'
+      DB_USER: imssdarm
+      DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD in .env}
+      IMSSDARM_DATA_DIR: /app/data
+      IMSSDARM_BOOTSTRAP_USER: ${IMSSDARM_BOOTSTRAP_USER:-}
+      IMSSDARM_BOOTSTRAP_PASSWORD: ${IMSSDARM_BOOTSTRAP_PASSWORD:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+    volumes:
+      - server-data:/app/data
+volumes:
+  mysql-data:
+  server-data:
