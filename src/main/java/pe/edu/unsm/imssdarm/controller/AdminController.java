@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import pe.edu.unsm.imssdarm.service.AdminService;
-import static pe.edu.unsm.imssdarm.dto.Input.text;
+import static pe.edu.unsm.imssdarm.util.Input.text;
 
 @RestController
 @RequestMapping("/api/admin")

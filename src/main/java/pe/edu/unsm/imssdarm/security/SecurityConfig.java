@@ -1,4 +1,4 @@
-package pe.edu.unsm.imssdarm.config;
+package pe.edu.unsm.imssdarm.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletResponse;
@@ -17,9 +17,9 @@ import org.springframework.security.crypto.password.Pbkdf2PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.*;
 import pe.edu.unsm.imssdarm.repository.Db;
-import pe.edu.unsm.imssdarm.service.CredentialVault;
+import pe.edu.unsm.imssdarm.security.CredentialVault;
 
-import static pe.edu.unsm.imssdarm.dto.Input.map;
+import static pe.edu.unsm.imssdarm.util.Input.map;
 
 @Configuration
 public class SecurityConfig {

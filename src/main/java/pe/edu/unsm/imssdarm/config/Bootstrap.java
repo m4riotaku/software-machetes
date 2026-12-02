@@ -8,9 +8,9 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import pe.edu.unsm.imssdarm.repository.Db;
-import pe.edu.unsm.imssdarm.service.CredentialVault;
+import pe.edu.unsm.imssdarm.security.CredentialVault;
 
-import static pe.edu.unsm.imssdarm.dto.Input.map;
+import static pe.edu.unsm.imssdarm.util.Input.map;
 
 @Component
 @RequiredArgsConstructor

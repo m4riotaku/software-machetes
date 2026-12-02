@@ -1,5 +1,7 @@
 package pe.edu.unsm.imssdarm.controller;
 
+import pe.edu.unsm.imssdarm.dto.Download;
+
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import lombok.RequiredArgsConstructor;
@@ -8,7 +10,7 @@ import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import pe.edu.unsm.imssdarm.service.*;
 
-import static pe.edu.unsm.imssdarm.dto.Input.*;
+import static pe.edu.unsm.imssdarm.util.Input.*;
 
 @RestController
 @RequestMapping("/api")
@@ -44,7 +46,7 @@ public class ReportController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void voidDocument(@PathVariable long id,@RequestBody Map<String,Object> body) { documents.voidDocument(id,text(body,"motivo")); }
 
-    static ResponseEntity<Resource> attachment(FilesService.Download file) {
+    static ResponseEntity<Resource> attachment(Download file) {
         return ResponseEntity.ok().contentType(MediaType.parseMediaType(file.mime()))
             .header(HttpHeaders.CONTENT_DISPOSITION,ContentDisposition.attachment().filename(file.filename(),StandardCharsets.UTF_8).build().toString())
             .cacheControl(CacheControl.noStore()).body(file.data());

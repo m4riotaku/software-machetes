@@ -1,4 +1,6 @@
-package pe.edu.unsm.imssdarm.dto;
+package pe.edu.unsm.imssdarm.util;
+
+import pe.edu.unsm.imssdarm.exception.ApiError;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -101,5 +103,11 @@ public final class Input {
     public static int limit(int limit) {
         if (limit < 1 || limit > 200) throw ApiError.bad("limite debe estar entre 1 y 200.");
         return limit;
+    }
+
+    public static String[] concat(String[] base,String... extra) {
+        var names = Arrays.copyOf(base,base.length+extra.length);
+        System.arraycopy(extra,0,names,base.length,extra.length);
+        return names;
     }
 }

@@ -5,14 +5,14 @@ import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
-import pe.edu.unsm.imssdarm.dto.ApiError;
+import pe.edu.unsm.imssdarm.exception.ApiError;
 
 import java.sql.Date;
 import java.sql.Timestamp;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static pe.edu.unsm.imssdarm.dto.Input.map;
+import static pe.edu.unsm.imssdarm.util.Input.map;
 
 @Repository
 @RequiredArgsConstructor

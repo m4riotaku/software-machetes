@@ -1,4 +1,4 @@
-package pe.edu.unsm.imssdarm.dto;
+package pe.edu.unsm.imssdarm.exception;
 
 import lombok.Getter;
 

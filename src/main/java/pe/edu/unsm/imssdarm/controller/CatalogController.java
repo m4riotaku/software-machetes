@@ -7,7 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import pe.edu.unsm.imssdarm.service.CatalogService;
 
-import static pe.edu.unsm.imssdarm.dto.Input.text;
+import static pe.edu.unsm.imssdarm.util.Input.text;
 
 @RestController
 @RequestMapping("/api/catalogos")

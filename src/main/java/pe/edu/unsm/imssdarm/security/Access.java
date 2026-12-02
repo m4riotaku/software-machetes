@@ -1,14 +1,14 @@
-package pe.edu.unsm.imssdarm.service;
+package pe.edu.unsm.imssdarm.security;
 
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
-import pe.edu.unsm.imssdarm.config.SecurityConfig.Principal;
-import pe.edu.unsm.imssdarm.dto.ApiError;
+import pe.edu.unsm.imssdarm.security.SecurityConfig.Principal;
+import pe.edu.unsm.imssdarm.exception.ApiError;
 import pe.edu.unsm.imssdarm.repository.Db;
 
-import static pe.edu.unsm.imssdarm.dto.Input.map;
+import static pe.edu.unsm.imssdarm.util.Input.map;
 
 @Service
 @RequiredArgsConstructor

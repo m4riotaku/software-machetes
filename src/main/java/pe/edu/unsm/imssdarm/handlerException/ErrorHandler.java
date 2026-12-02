@@ -1,4 +1,4 @@
-package pe.edu.unsm.imssdarm.controller;
+package pe.edu.unsm.imssdarm.handlerException;
 
 import jakarta.validation.ConstraintViolationException;
 import java.sql.SQLException;
@@ -15,7 +15,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.server.ResponseStatusException;
-import pe.edu.unsm.imssdarm.dto.ApiError;
+import pe.edu.unsm.imssdarm.exception.ApiError;
 
 @Slf4j
 @RestControllerAdvice

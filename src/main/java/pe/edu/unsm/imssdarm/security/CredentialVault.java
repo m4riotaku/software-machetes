@@ -1,4 +1,4 @@
-package pe.edu.unsm.imssdarm.service;
+package pe.edu.unsm.imssdarm.security;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -9,7 +9,7 @@ import java.util.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import pe.edu.unsm.imssdarm.dto.ApiError;
+import pe.edu.unsm.imssdarm.exception.ApiError;
 
 @Service
 public class CredentialVault {

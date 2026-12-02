@@ -2,10 +2,10 @@ package pe.edu.unsm.imssdarm;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
-import pe.edu.unsm.imssdarm.dto.ApiError;
+import pe.edu.unsm.imssdarm.exception.ApiError;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static pe.edu.unsm.imssdarm.dto.Input.*;
+import static pe.edu.unsm.imssdarm.util.Input.*;
 
 class InputTest {
     @Test

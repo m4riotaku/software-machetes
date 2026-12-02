@@ -1,4 +1,4 @@
-package pe.edu.unsm.imssdarm.service;
+package pe.edu.unsm.imssdarm.util;
 
 import java.io.*;
 import java.util.*;

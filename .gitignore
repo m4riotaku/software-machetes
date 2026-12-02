@@ -3,3 +3,12 @@ data/
 .env
 .idea/
 *.iml
+
+# Archivos auxiliares conservados solo en este equipo
+/README.md
+/Dockerfile
+/compose.yml
+/.dockerignore
+/.env.example
+/frontend/
+/scripts/

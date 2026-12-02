@@ -1,5 +1,7 @@
 package pe.edu.unsm.imssdarm.controller;
 
+import pe.edu.unsm.imssdarm.dto.Download;
+
 import java.util.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.ByteArrayResource;
@@ -16,7 +18,7 @@ public class ImportController {
     private final ImportService service;
     @GetMapping("/plantillas/{codigo}")
     public ResponseEntity<Resource> template(@PathVariable String codigo) {
-        return ReportController.attachment(new FilesService.Download(codigo+".xlsx",
+        return ReportController.attachment(new Download(codigo+".xlsx",
             "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",new ByteArrayResource(service.template(codigo))));
     }
     @PostMapping(consumes=MediaType.MULTIPART_FORM_DATA_VALUE)
