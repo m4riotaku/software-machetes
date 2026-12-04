@@ -6,6 +6,7 @@ import java.util.Map;
 
 public interface OperationsService {
     List<Map<String,Object>> list(String name,Long unit,int limit,long after);
+    List<Map<String,Object>> contributions(Long church,java.time.LocalDate from,java.time.LocalDate to,int limit,long after);
     Map<String,Object> read(String name,long id);
     Map<String,Object> simple(String resource,Long id,Map<String,Object> body);
     Map<String,Object> assetMove(long id,Map<String,Object> body);

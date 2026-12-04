@@ -40,7 +40,11 @@ public class MemberServiceImpl implements MemberService {
         if (condition != null) choice(map("condicion",condition),"condicion","BAUTIZADO","ESCUELA_SABATICA");
         var scope = access.scope("FELIGRESES","VER","f.iglesia_id");
         var params = scope.bindings();
-        params.putAll(map("church",church,"search",search == null ? null : "%"+search.strip()+"%",
+        // Un número se busca por prefijo del documento (usa el índice); un texto, por nombre.
+        String term = search == null || search.isBlank() ? null : search.strip();
+        boolean byDocument = term != null && term.matches("[0-9A-Za-z-]+") && term.matches(".*[0-9].*");
+        params.putAll(map("church",church,"search",term == null || byDocument ? null : "%"+term+"%",
+            "document",byDocument ? term.toUpperCase(java.util.Locale.ROOT)+"%" : null,
             "situation",situation,"condition",condition,"limit",limit(limit),"after",after));
         return db.rows(scope.cte() + """
             SELECT f.id,f.nombres,f.apellido_paterno,f.apellido_materno,f.tipo_documento,f.numero_documento,
@@ -50,7 +54,8 @@ public class MemberServiceImpl implements MemberService {
             LEFT JOIN bautismo b ON b.feligres_id=f.id
             WHERE f.id>:after AND (:church IS NULL OR f.iglesia_id=:church)
             AND (:situation IS NULL OR f.situacion=:situation)
-            AND (:search IS NULL OR f.numero_documento LIKE :search OR CONCAT_WS(' ',f.nombres,f.apellido_paterno,f.apellido_materno) LIKE :search)
+            AND (:document IS NULL OR f.numero_documento LIKE :document)
+            AND (:search IS NULL OR CONCAT_WS(' ',f.nombres,f.apellido_paterno,f.apellido_materno) LIKE :search)
             AND (:condition IS NULL OR
             """ + CONDITION + "=:condition) AND " + scope.clause() + " ORDER BY f.id LIMIT :limit",params);
     }

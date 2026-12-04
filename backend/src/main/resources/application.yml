@@ -36,3 +36,6 @@ imssdarm:
   cors-origins: ${CORS_ORIGINS:}
   bootstrap-user: ${IMSSDARM_BOOTSTRAP_USER:}
   bootstrap-password: ${IMSSDARM_BOOTSTRAP_PASSWORD:}
+  # Consulta de DNI (apisperu.com). Sin token, el registro se llena a mano.
+  dni-api-token: ${DNI_API_TOKEN:}
+  dni-api-url: ${DNI_API_URL:https://dniruc.apisperu.com/api/v1}

@@ -46,6 +46,22 @@ public class OperationsServiceImpl implements OperationsService {
     }
 
     @Override
+    public List<Map<String,Object>> contributions(Long church,LocalDate from,LocalDate to,int limit,long after) {
+        var r = resource("aportes");
+        access.some(r.module,"VER");
+        var scope = access.scope(r.module,"VER","r."+r.unit);
+        var params = scope.bindings();
+        params.putAll(map("unit",church,"from",from,"to",to,"after",after,"limit",limit(limit)));
+        return db.rows(scope.cte()+"""
+            SELECT r.*,f.nombres,f.apellido_paterno,f.apellido_materno,f.numero_documento
+            FROM aporte r JOIN feligres f ON f.id=r.feligres_id
+            WHERE r.id>:after AND (:unit IS NULL OR r.iglesia_receptora_id=:unit)
+            AND (:from IS NULL OR r.fecha_aporte>=:from) AND (:to IS NULL OR r.fecha_aporte<=:to) AND
+            """+" "+
+            scope.clause()+" ORDER BY r.id LIMIT :limit",params);
+    }
+
+    @Override
     public Map<String,Object> read(String name,long id) {
         var r = resource(name);
         var result = scoped(r,id,"VER",false);

@@ -1,0 +1,98 @@
+/* =====================================================================
+   IMSSDARM · Tokens
+   Mundo visual: papel claro y cálido, tipografía editorial (serif con
+   cursiva para los títulos) y tarjetas suaves que flotan sobre el papel.
+   Paleta tomada de la identidad adventista y del templo de la foto:
+     · Denim  → color institucional (#003A5D, PMS 302): tinta y botones
+     · Ming   → turquesa de la fachada: bautizados, confirmaciones
+     · Arcilla→ ladrillo de la fachada: Escuela Sabática
+     · Rojo   → bajas y acciones destructivas
+     · Cielo  → pendiente / informativo
+   ===================================================================== */
+
+:root {
+  /* Papel y superficies */
+  --paper:        oklch(0.965 0.006 85);   /* fondo general */
+  --paper-2:      oklch(0.948 0.007 85);   /* zonas hundidas, cabeceras de tabla */
+  --paper-3:      oklch(0.925 0.008 85);   /* hover */
+  --surface:      oklch(0.995 0.002 85);   /* tarjetas, campos, menús */
+  --glass:        oklch(1 0 0 / 0.62);     /* tarjetas flotantes sobre foto */
+
+  --ink:          oklch(0.21 0.03 245);    /* casi negro, teñido de denim */
+  --ink-2:        oklch(0.42 0.02 245);
+  --ink-3:        oklch(0.56 0.015 245);
+  --ink-4:        oklch(0.72 0.01 245);
+
+  --line:         oklch(0.905 0.006 80);
+  --line-2:       oklch(0.86 0.008 80);
+
+  /* Denim institucional (acción principal) */
+  --denim:        oklch(0.33 0.075 240);   /* ≈ #003A5D */
+  --denim-hover:  oklch(0.27 0.07 240);
+  --denim-ink:    oklch(0.985 0.005 240);
+  --denim-soft:   oklch(0.945 0.018 240);
+  --denim-line:   oklch(0.85 0.04 240);
+  --denim-text:   oklch(0.36 0.08 240);
+
+  /* Acento: turquesa "Ming" (bautizado / correcto) */
+  --accent:       oklch(0.52 0.075 205);
+  --accent-hover: oklch(0.46 0.075 205);
+  --accent-ink:   oklch(0.99 0.01 205);
+  --accent-soft:  oklch(0.95 0.022 200);
+  --accent-line:  oklch(0.85 0.045 200);
+  --accent-text:  oklch(0.42 0.07 205);
+
+  /* Arcilla: Escuela Sabática */
+  --ochre:        oklch(0.60 0.10 50);
+  --ochre-soft:   oklch(0.955 0.022 55);
+  --ochre-text:   oklch(0.46 0.09 45);
+  --ochre-line:   oklch(0.86 0.05 55);
+
+  /* Rojo: baja / destructivo */
+  --rust:         oklch(0.52 0.15 25);
+  --rust-hover:   oklch(0.46 0.15 25);
+  --rust-soft:    oklch(0.955 0.02 25);
+  --rust-text:    oklch(0.45 0.14 25);
+  --rust-line:    oklch(0.86 0.05 25);
+
+  /* Cielo: pendiente / informativo */
+  --indigo:       oklch(0.55 0.09 245);
+  --indigo-soft:  oklch(0.95 0.018 245);
+  --indigo-text:  oklch(0.43 0.09 245);
+  --indigo-line:  oklch(0.87 0.035 245);
+
+  /* Tipografía */
+  --font-ui: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --text-xs: 0.75rem;    /* 12 */
+  --text-sm: 0.8125rem;  /* 13 */
+  --text-md: 0.875rem;   /* 14 */
+  --text-lg: 1rem;       /* 16 */
+  --text-xl: 1.25rem;    /* 20 */
+  --text-2xl: 1.75rem;   /* 28 */
+  --text-3xl: 2.75rem;   /* 44 */
+  --text-hero: clamp(3rem, 6.4vw, 5.75rem);
+
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+  --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px;
+
+  --radius-sm: 8px;
+  --radius:    12px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --pill: 999px;
+
+  --shadow-card: 0 1px 1px oklch(0.25 0.03 245 / 0.03), 0 10px 30px -12px oklch(0.25 0.03 245 / 0.10);
+  --shadow-float: 0 1px 2px oklch(0.25 0.03 245 / 0.05), 0 24px 48px -16px oklch(0.25 0.03 245 / 0.22);
+  --shadow-pop:  0 1px 2px oklch(0.25 0.03 245 / 0.06), 0 12px 32px -8px oklch(0.25 0.03 245 / 0.18);
+  --shadow-sheet: 0 0 0 1px oklch(0.25 0.03 245 / 0.05), 0 30px 70px -18px oklch(0.25 0.03 245 / 0.32);
+
+  /* Movimiento (curvas de Emil Kowalski) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --topbar-h: 76px;
+}

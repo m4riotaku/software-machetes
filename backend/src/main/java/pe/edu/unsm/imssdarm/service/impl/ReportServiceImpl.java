@@ -79,6 +79,15 @@ public class ReportServiceImpl implements ReportService {
         return files.download(Db.number(row,"archivo_id"));
     }
 
+    // Última situación de cada feligrés a la fecha de corte, calculada una sola vez
+    // (antes era una subconsulta por feligrés: lenta con un millón de registros).
+    private static final String LAST_SITUATION = """
+        SELECT t.feligres_id,t.situacion_nueva FROM (
+            SELECT s.feligres_id,s.situacion_nueva,
+                   ROW_NUMBER() OVER (PARTITION BY s.feligres_id ORDER BY s.fecha_movimiento DESC,s.id DESC) AS rn
+            FROM movimiento_situacion_feligres s WHERE s.fecha_movimiento<=:cut
+        ) t WHERE t.rn=1""";
+
     private Map<String,Object> report(String code,Map<String,Object> filters,int limit,long offset,String action) {
         allow(filters,FILTERS);
         long unit=id(filters,"unidad_id");
@@ -106,17 +115,27 @@ public class ReportServiceImpl implements ReportService {
             SELECT f.id,f.nombres,f.apellido_paterno,f.apellido_materno,a.iglesia_id AS unidad_id,
                    u.nombre AS iglesia,
                    CASE WHEN b.fecha_bautismo<=:cut THEN 'BAUTIZADO' ELSE 'ESCUELA_SABATICA' END AS condicion,
-                   COALESCE((SELECT s.situacion_nueva FROM movimiento_situacion_feligres s
-                     WHERE s.feligres_id=f.id AND s.fecha_movimiento<=:cut ORDER BY s.fecha_movimiento DESC,s.id DESC LIMIT 1),'ALTA') AS situacion
+                   COALESCE(sm.situacion_nueva,'ALTA') AS situacion
             FROM feligres f JOIN feligres_afiliacion a ON a.feligres_id=f.id
             JOIN unidad_organizativa u ON u.id=a.iglesia_id LEFT JOIN bautismo b ON b.feligres_id=f.id
+            LEFT JOIN (""" + LAST_SITUATION + ") sm ON sm.feligres_id=f.id\n" + """
             WHERE a.vigente_desde<=:instant AND (a.vigente_hasta IS NULL OR a.vigente_hasta>:instant)
             """;
         String scoped=" x WHERE x.unidad_id IN (SELECT id FROM rama) AND "+scope.clause();
         String sql=switch(code) {
             case "FELIGRESIA" -> "SELECT x.* FROM ("+membership+")"+scoped+
                 " AND (:situation IS NULL OR x.situacion=:situation) AND (:condition IS NULL OR x.condicion=:condition) ORDER BY x.id";
-            case "CONDICION" -> "SELECT x.condicion,x.situacion,COUNT(*) AS total FROM ("+membership+")"+scoped+
+            // Solo cuenta: no necesita la ficha ni el nombre de la iglesia (1 millón de filas a nivel nacional).
+            case "CONDICION" -> """
+                SELECT x.condicion,x.situacion,COUNT(*) AS total FROM (
+                    SELECT a.iglesia_id AS unidad_id,
+                           CASE WHEN b.fecha_bautismo<=:cut THEN 'BAUTIZADO' ELSE 'ESCUELA_SABATICA' END AS condicion,
+                           COALESCE(sm.situacion_nueva,'ALTA') AS situacion
+                    FROM feligres_afiliacion a JOIN rama ON rama.id=a.iglesia_id
+                    LEFT JOIN bautismo b ON b.feligres_id=a.feligres_id
+                    LEFT JOIN (""" + LAST_SITUATION + ") sm ON sm.feligres_id=a.feligres_id\n" + """
+                    WHERE a.vigente_desde<=:instant AND (a.vigente_hasta IS NULL OR a.vigente_hasta>:instant)
+                )"""+scoped+
                 " AND (:situation IS NULL OR x.situacion=:situation) AND (:condition IS NULL OR x.condicion=:condition) GROUP BY x.condicion,x.situacion ORDER BY x.condicion,x.situacion";
             case "MISION_TRIMESTRAL","MISION_SEMESTRAL" -> mission(code,scoped);
             case "OFICIALES" -> """
